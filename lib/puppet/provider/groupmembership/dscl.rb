@@ -29,7 +29,7 @@ Puppet::Type.type(:groupmembership).provide(:dscl) do
   def members=(value)
     current_members = members
     Puppet.debug("Setting membership on #{resource[:name]} to #{value}")
-    if resource[:exclusive]
+    if resource[:exclusive] == :true
       current_members.each do |username|
         next if value.include? username
 

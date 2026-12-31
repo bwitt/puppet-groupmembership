@@ -19,7 +19,11 @@ Puppet::Type.newtype(:groupmembership) do
   newproperty(:members, array_matching: :all) do
     def insync?(is)
       if is.is_a?(Array) && @should.is_a?(Array)
-        is.sort == @should.sort
+        if resource[:exclusive] == :true
+          is.sort == @should.sort
+        else
+          (@should - is).empty?
+        end
       else
         is == @should
       end
