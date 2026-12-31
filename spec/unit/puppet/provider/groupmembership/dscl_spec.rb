@@ -67,6 +67,14 @@ describe Puppet::Type.type(:groupmembership).provider(:dscl) do
       expect(provider).to have_received(:execute)
     end
 
+    it 'does not remove extra members' do
+      allow(provider).to receive(:members) { %w[root zach florian] } # rubocop:disable RSpec/ReturnFromStub
+      allow(provider).to receive(:execute)
+      resource[:members] = %w[zach root]
+      provider.members = %w[zach root]
+      expect(provider).not_to have_received(:execute)
+    end
+
     context 'with exclusive' do
       it 'makes the call to remove extra members' do
         allow(provider).to receive(:members) { %w[root zach florian] } # rubocop:disable RSpec/ReturnFromStub
